@@ -407,6 +407,33 @@
   .pillar .plain::before, .pillar .plain::after { content: ""; width: 28px; height: 1.5px; background: #1b1035; opacity: .7; }
   @media (max-width: 720px) {
     .pillar-row { flex-direction: column; gap: 10px; }
+    /* Stacked bars keep their full height, so Vivid / 出会い show as on PC */
+    .pillar { flex: none; padding: 12px 14px 11px; gap: 2px; }
+    .pillar-row { max-width: 300px; margin-left: auto; margin-right: auto; }
+    .pillar .en { font-size: 19px; }
+    .pillar .em { font-size: 24px; }
+    .pillar .plain { font-size: 16px; }
+  }
+  /* 夜恋とは text: the extra break shows only on phones */
+  .sp-br, .sp-only { display: none; }
+  @media (max-width: 720px) {
+    .sp-br, .sp-only { display: inline; }
+    .about-text { margin-left: -8px; margin-right: -8px; font-size: calc((100vw - 24px) / 27.5); letter-spacing: .04em; }
+    .about-text .at-line { white-space: nowrap; }
+    .about-text .at-gap { display: inline-block; margin-top: 12px; }
+    /* CONTENTS: title and gold subtitle each on one line */
+    .feature.feature-wide { padding: 18px; }
+    .feature h3.fw-title, .feature h3.fw-title.one-line { white-space: nowrap; gap: 8px; font-size: calc((100vw - 124px) / 17.6); }
+    .feature h3.fw-title .fw-num { width: 38px; height: 38px; font-size: 16px; }
+    .feature .fw-lead { white-space: nowrap; letter-spacing: 0; font-size: calc((100vw - 78px) / 24.6); }
+    /* CONTENTS body text on phones: 運命の1枚 without the PC break, MC in two lines, FREE in one */
+    .feature p.sp-lines br { display: none; }
+    .feature p.sp-lines > span { display: block; }
+    .feature p.sp-size { letter-spacing: 0; font-size: min(15px, calc((100vw - 78px) / var(--n))); }
+    .feature p.sp-lines > .spf { letter-spacing: 0; font-size: min(15px, calc((100vw - 78px) / var(--n))); }
+    .feature p.sp-lines > .spl { white-space: nowrap; letter-spacing: 0; font-size: min(15px, calc((100vw - 78px) / var(--n))); }
+    .feature p.sp-fit2 { white-space: nowrap; letter-spacing: 0; font-size: calc((100vw - 78px) / 25.4); }
+    .feature p.sp-fit1 { white-space: nowrap; letter-spacing: 0; font-size: calc((100vw - 78px) / 21.4); }
   }
 
   /* Page 3: horizontal video slot (16:9) */
@@ -843,7 +870,7 @@
       <h2>夜恋とは</h2>
       <span class="orn">∽</span>
     </div>
-    <p class="about-text">25歳〜39歳の独身男女が集まり、マッチングアプリでも、一般的な婚活イベントでもない。<br>非日常な空間で、あなただけの特別な出会いを見つける。</p>
+    <p class="about-text"><span class="at-line">25歳〜39歳の独身男女が集まり、</span><br class="sp-br"><span class="at-line">マッチングアプリでも、一般的な婚活イベントでもない。</span><br><span class="at-line at-gap">非日常な空間で、あなただけの特別な出会いを見つける。</span></p>
 
     <div class="pillar-row" role="list">
       <div class="pillar" role="listitem"><span class="en">Vivid</span><span class="em">心躍る多彩な</span><span class="plain">出会い</span></div>
@@ -861,7 +888,7 @@
         <div class="fw-body">
           <h3 class="fw-title"><span class="fw-num">Ⅰ</span><span>16タイプ／アイスブレイク・カード</span></h3>
           <p class="fw-lead">初対面の会話が自然に弾む、声かけサポートカード！</p>
-          <p>入場時に配布する16タイプ＆QR質問カードを見せ合うだけで、会話のきっかけが即完成！恋愛観や休日の過ごし方など、価値観が見える質問で短時間でも相性がわかります！</p>
+          <p class="sp-size" style="--n:26.4">入場時に配布する16タイプ＆QR質問カードを見せ合うだけで、会話のきっかけが即完成！恋愛観や休日の過ごし方など、価値観が見える質問で短時間でも相性がわかります！</p>
         </div>
         <img class="fw-img" src="assets/681467340f448706ef2c0369578068dd.jpg" alt="16タイプカードを見せ合って笑顔で話す男女">
       </div>
@@ -869,7 +896,7 @@
         <div class="fw-body">
           <h3 class="fw-title"><span class="fw-num">Ⅱ</span><span>16タイプ／コンプリート・ビンゴ</span></h3>
           <p class="fw-lead">会場を回ってマスを埋める、交流型3×3ビンゴ！</p>
-          <p>さまざまな16タイプの人と話してスタンプを集める探索ゲーム！<br>「あと1マス探してます！」を合言葉に、人見知りでも自然とたくさんの人と繋がれる！ビンゴ達成で嬉しい特典も⁉︎</p>
+          <p class="sp-lines"><span class="spl" style="--n:29.4">さまざまな16タイプの人と話してスタンプを集める探索ゲーム！</span><br><span class="spl" style="--n:29.4">「あと1マス探してます！」を合言葉に、</span><span class="spl" style="--n:29.4">人見知りでも自然とたくさんの人と繋がれる！</span><span class="spl" style="--n:16"><span class="sp-only">『</span>ビンゴ達成<span class="sp-only">』</span>で嬉しい特典も⁉︎</span></p>
         </div>
         <img class="fw-img" src="assets/c578ead71a5f9e46988d69587af788f3.jpg" alt="3×3の16タイプビンゴカードを持って笑顔で話す男女">
       </div>
@@ -877,7 +904,7 @@
         <div class="fw-body">
           <h3 class="fw-title one-line"><span class="fw-num">Ⅲ</span><span>運命の1枚／シークレット・メッセージ</span></h3>
           <p class="fw-lead">ラストを華やかに彩る、ドキドキのマッチング演出！</p>
-          <p>“もう一度話したい人”“話せなかったから話したい人”など<br>『気になるあの人』の『番号と一言メッセージ』を提出！<br>MC陣がメッセージをステージで発表！<br>素敵なマッチングができた方には『2人だけの新たな物語』をご提供</p>
+          <p class="sp-lines"><span class="spl" style="--n:26.4">“もう一度話したい人”“話せなかったから話したい人”など</span><br><span class="spl" style="--n:26.4">『気になるあの人』の『番号と一言メッセージ』を提出！</span><br><span class="spl" style="--n:26.4">MC陣がメッセージをステージで発表！</span><br><span class="spl" style="--n:26.4">素敵なマッチングができた方には</span><span class="spl" style="--n:16">『2人だけの新たな物語』をご提供</span></p>
         </div>
         <img class="fw-img" src="assets/54b79fa673a557b340a11a37e31d0e49.jpg" alt="「またお話ししたいです！」と書いたメッセージカードを持って笑い合う男女">
       </div>
@@ -885,7 +912,7 @@
         <div class="fw-body">
           <h3 class="fw-title one-line"><span class="fw-num">Ⅳ</span><span>豪華MC／実力派お笑い芸人</span></h3>
           <p class="fw-lead">実力派お笑い芸人の豪華MC！</p>
-          <p>プロの掛け合いで、放置や気まずさゼロの空間を演出！<br>笑って話しているうちに、自然と距離が縮まります！</p>
+          <p class="sp-fit2">プロの掛け合いで、放置や気まずさゼロの空間を演出！<br>笑って話しているうちに、自然と距離が縮まります！</p>
           <p style="margin-top:8px;font-size:13px;color:#6d6275;">※1/14以降になります</p>
         </div>
         <img class="fw-img" src="assets/38dc4b0ec8bf86dde44408d1cdf0394a.jpg" alt="MCを務めるお笑い芸人2人" style="object-fit:contain;background:#ffffff;box-shadow:none;">
@@ -893,7 +920,7 @@
       <div class="feature feature-wide">
         <div class="fw-body">
           <h3 class="fw-title"><span class="fw-num">Ⅴ</span><span>FREE／ドリンク飲み放題</span></h3>
-          <p>お酒とソフトドリンクが飲み放題になります。</p>
+          <p class="sp-fit1">お酒とソフトドリンクが飲み放題になります。</p>
         </div>
         <img class="fw-img" src="assets/fcf8085aa308cfab4e1db71329f7590d.jpg" alt="缶で乾杯して笑い合う男女">
       </div>
