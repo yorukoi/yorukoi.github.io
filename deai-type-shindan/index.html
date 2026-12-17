@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたの出会いタイプ診断</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#f7f7f7;margin:0;color:#222}
+.container{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+.card{background:#fff;border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 3px 15px rgba(0,0,0,.07)}
+h1{text-align:center;margin-bottom:8px}.lead{text-align:center;color:#666}
+.question{font-size:18px;font-weight:700;margin-bottom:18px}
+.option{display:block;border:1px solid #ddd;border-radius:12px;padding:15px;margin:10px 0;cursor:pointer}
+.option:hover{background:#fafafa}.option input{margin-right:10px}
+button{width:100%;border:0;border-radius:12px;padding:16px;background:#222;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+#result{display:none}.type{font-size:30px;font-weight:800;text-align:center;margin:10px 0 20px}
+.badge{text-align:center;color:#666}.section{font-weight:700;margin-top:20px}.small{font-size:13px;color:#777}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>あなたの出会いタイプ診断</h1>
+<p class="lead">4つの質問に答えるだけ！あなたの16タイプを診断します。</p>
+<form id="quiz">
+<div class="card">
+<div class="question">第1問｜休日のリフレッシュ方法は？</div>
+<label class="option"><input type="radio" name="q1" value="E">友達と遊ぶ・出かける</label>
+<label class="option"><input type="radio" name="q1" value="I">家で一人で過ごす・好きなことに没頭</label>
+</div>
+<div class="card">
+<div class="question">第2問｜会話で惹かれる内容は？</div>
+<label class="option"><input type="radio" name="q2" value="S">最近あった現実の出来事・実用的な情報</label>
+<label class="option"><input type="radio" name="q2" value="N">「もし〜だったら」という妄想や概念・将来の話題</label>
+</div>
+<div class="card">
+<div class="question">第3問｜友人から「仕事がつらい」と相談されたら？</div>
+<label class="option"><input type="radio" name="q3" value="T">具体的な解決策やアドバイスを考える</label>
+<label class="option"><input type="radio" name="q3" value="F">まずは大変さに共感して話を聞く</label>
+</div>
+<div class="card">
+<div class="question">第4問｜デートや旅行の計画は？</div>
+<label class="option"><input type="radio" name="q4" value="J">行く店やスケジュールを事前に決めておきたい</label>
+<label class="option"><input type="radio" name="q4" value="P">集合場所だけ決めてあとは当日のノリで決めたい</label>
+</div>
+<div class="card"><button type="submit">診断結果を見る</button></div>
+</form>
+
+<div id="result" class="card"></div>
+</div>
+<script>
+
+const typeColors = {
+  ESTJ:"#E6F7FA", ISTJ:"#E6F7FA", ISFJ:"#E6F7FA", ESFJ:"#E6F7FA",
+  ESTP:"#FFF9D9", ISTP:"#FFF9D9", ISFP:"#FFF9D9", ESFP:"#FFF9D9",
+  ENTJ:"#F1E8FF", ENTP:"#F1E8FF", INTP:"#F1E8FF", INTJ:"#F1E8FF",
+  ENFJ:"#E9F8E9", ENFP:"#E9F8E9", INFJ:"#E9F8E9", INFP:"#E9F8E9"
+};
+
+const results = {
+"ESTJ": ["現場のリーダー","行動力が高く、周囲を自然に引っ張る頼れるタイプ。出会いでも自分から動くほどチャンスをつかみやすい。","一緒に予定を立てて、テンポよく楽しめる相手"],
+"ESTP": ["挑戦の開拓者","ノリと行動力でその場を盛り上げるタイプ。初対面でも距離を縮めるのが得意。","一緒に新しい体験を楽しめる相手"],
+"ESFJ": ["人を動かす世話役","相手への気配りが得意で、みんなが楽しめる空気を作れるタイプ。","優しく会話を返してくれる相手"],
+"ESFP": ["陽気な冒険家","明るくフットワークが軽く、楽しい時間を共有することが大好きなタイプ。","一緒に笑って盛り上がれる相手"],
+"ENTJ": ["未来の指揮官","目的意識が高く、理想に向かって周囲を動かすタイプ。恋愛でも積極的に関係を進められる。","向上心があり、お互いを高め合える相手"],
+"ENTP": ["ひらめきの発明家","好奇心旺盛で、会話から面白い可能性を生み出すタイプ。刺激的な出会いを求める。","自由な発想で会話を楽しめる相手"],
+"ENFJ": ["情熱のプロデューサー","相手の気持ちを察するのが得意で、人とのつながりを大切にするタイプ。","価値観を共有し、深い会話ができる相手"],
+"ENFP": ["自由なアイデアマン","好奇心と想像力が豊か。直感的に惹かれた相手との出会いを大切にするタイプ。","一緒に夢や未来の話を楽しめる相手"],
+"ISTJ": ["静寂の司令塔","落ち着いていて誠実。約束や信頼を大切にし、じっくり関係を築くタイプ。","誠実で安定した関係を大切にする相手"],
+"ISTP": ["孤高の職人","マイペースで観察力が高く、必要なときにスマートに動けるタイプ。","お互いの時間も尊重できる相手"],
+"ISFJ": ["安心の守護者","穏やかで思いやりがあり、相手を支えることに喜びを感じるタイプ。","安心感があり、優しく接してくれる相手"],
+"ISFP": ["優しい旅人","感性が豊かで、自分らしい楽しみ方を大切にするタイプ。自然体の出会いが得意。","感性や好きなことを共有できる相手"],
+"INTJ": ["未来の設計者","自分の世界観と理想を持ち、じっくり考えて行動するタイプ。表面的ではない関係を好む。","知的な会話と将来の価値観を共有できる相手"],
+"INTP": ["自由な研究者","独自の視点と好奇心を持つ探究型。話せば話すほど面白さが出てくるタイプ。","自由に考えを交換できる知的な相手"],
+"INFJ": ["理想の案内人","相手の内面を深く理解しようとする繊細なタイプ。少人数でも心が通う出会いを大切にする。","価値観や考え方を深く理解し合える相手"],
+"INFP": ["夢見る探究者","理想や世界観を大切にし、心が動く出会いを求めるタイプ。","夢や好きなことを語り合える相手"]
+};
+
+document.getElementById("quiz").addEventListener("submit", e=>{
+ e.preventDefault();
+ const vals=["q1","q2","q3","q4"].map(q=>document.querySelector(`input[name="${q}"]:checked`));
+ if(vals.some(v=>!v)){alert("4問すべて回答してください。");return;}
+ const type=vals.map(v=>v.value).join("");
+ const r=results[type];
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.backgroundColor = typeColors[type];
+ const box=document.getElementById("result");
+ box.style.display="block";
+ box.innerHTML=`<div class="badge">あなたの診断結果</div><div class="type">${type}</div><h2 style="text-align:center">${r[0]}</h2><p>${r[1]}</p><div class="section">相性のいい出会い</div><p>${r[2]}</p><p class="small">※この診断はイベント向けのオリジナル簡易診断です。</p>`;
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
