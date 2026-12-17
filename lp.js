@@ -135,7 +135,7 @@
   // ---- 参加者の声：ゆっくり左へ流れる。スクロール・ドラッグ・ホバー中は止まる ----
   var voices = document.getElementById('voices');
   if (voices && !calm()) {
-    var vSeen = !hasIO, vHovered = false, vHoldUntil = 0, vDrag = null, vLast = 0, vPos = voices.scrollLeft;
+    var vSeen = !hasIO, vHovered = false, vTouching = false, vHoldUntil = 0, vDrag = null, vLast = 0, vPos = voices.scrollLeft;
     var vSeq = Array.prototype.filter.call(voices.children, function (c) { return c.classList.contains('voice'); });
     if (hasIO) new IntersectionObserver(function (es) { es.forEach(function (e) { vSeen = e.isIntersecting; }); }).observe(voices);
     var vApply = function () { vSeq.forEach(function (c, i) { c.style.order = String(i); }); };
@@ -156,8 +156,10 @@
       var dt = vLast ? Math.min(0.05, (now - vLast) / 1000) : 0;
       vLast = now;
       var max = voices.scrollWidth - voices.clientWidth;
-      var busy = vDrag || vHovered || now < vHoldUntil;
-      if (Math.abs(voices.scrollLeft - vPos) > 2) vPos = voices.scrollLeft; // 閲覧者が動かした
+      // 閲覧者が動かした（指で動かしている最中・離したあとの慣性スクロール中も含む）。
+      // 動いている間は止める時間を延ばし続け、止まってから3秒後に自動スクロールを再開する
+      if (Math.abs(voices.scrollLeft - vPos) > 2) { vPos = voices.scrollLeft; vHold(); }
+      var busy = vDrag || vHovered || vTouching || now < vHoldUntil;
       if (vSeen && !busy && max > 0) { vPos += SPEED * dt; voices.scrollLeft = vPos; vLoop(); }
       requestAnimationFrame(tick);
     };
@@ -183,7 +185,11 @@
     });
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { voices.addEventListener(t, vUp); });
     voices.addEventListener('wheel', vHold, { passive: true });
-    voices.addEventListener('touchstart', vHold, { passive: true });
+    // 指が触れている間は自動スクロールも並べ替えもしない
+    voices.addEventListener('touchstart', function () { vTouching = true; vHold(); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (t) {
+      voices.addEventListener(t, function () { vTouching = false; vHold(); }, { passive: true });
+    });
     voices.addEventListener('mouseenter', function () { vHovered = true; });
     voices.addEventListener('mouseleave', function () { vHovered = false; vHold(); });
     voices.addEventListener('dragstart', function (e) { e.preventDefault(); });
