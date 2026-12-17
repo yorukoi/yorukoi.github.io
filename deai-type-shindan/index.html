@@ -4,17 +4,62 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あなたの出会いタイプ診断</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap">
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#f7f7f7;margin:0;color:#222}
-.container{max-width:720px;margin:0 auto;padding:28px 18px 60px}
-.card{background:#fff;border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 3px 15px rgba(0,0,0,.07)}
-h1{text-align:center;margin-bottom:8px}.lead{text-align:center;color:#666}
-.question{font-size:18px;font-weight:700;margin-bottom:18px}
-.option{display:block;border:1px solid #ddd;border-radius:12px;padding:15px;margin:10px 0;cursor:pointer}
-.option:hover{background:#fafafa}.option input{margin-right:10px}
-button{width:100%;border:0;border-radius:12px;padding:16px;background:#222;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
-#result{display:none}.type{font-size:30px;font-weight:800;text-align:center;margin:10px 0 20px}
-.badge{text-align:center;color:#666}.section{font-weight:700;margin-top:20px}.small{font-size:13px;color:#777}
+/* 夜恋 告知LP（https://yorukoi.github.io/）と同じ配色・書体 */
+:root{--gold:#c9a24a;--gold-lt:#e8cf86;--gold-pale:#f5e6b0;--text:#f3efff;--muted:#cfd8ff;--tc:#e8cf86}
+*{box-sizing:border-box}
+html{background:#0b1438}
+body{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;letter-spacing:.06em;line-height:1.7;margin:0;color:var(--text);min-height:100vh;
+  background:linear-gradient(180deg,#121f55 0%,#0f1c4e 30%,#13235c 60%,#0b1438 100%) fixed}
+/* 夜空：ぼんやりした光と星 */
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:
+  radial-gradient(circle 70px at 8% 14%,rgba(120,170,255,.32),transparent),
+  radial-gradient(circle 90px at 92% 26%,rgba(90,140,255,.26),transparent),
+  radial-gradient(circle 50px at 18% 62%,rgba(255,255,255,.12),transparent),
+  radial-gradient(circle 100px at 84% 80%,rgba(110,160,255,.24),transparent),
+  radial-gradient(circle 70px at 4% 94%,rgba(90,140,255,.2),transparent)}
+body::after{background:
+  radial-gradient(circle 1.6px at 6% 22%,#fff,transparent),radial-gradient(circle 1.2px at 14% 48%,#fff6d5,transparent),
+  radial-gradient(circle 1.8px at 27% 9%,#ffe9a8,transparent),radial-gradient(circle 1.2px at 38% 72%,#fff,transparent),
+  radial-gradient(circle 1.5px at 52% 18%,#fff,transparent),radial-gradient(circle 1.2px at 63% 54%,#fff6d5,transparent),
+  radial-gradient(circle 1.8px at 74% 8%,#fff,transparent),radial-gradient(circle 1.3px at 88% 40%,#ffe9a8,transparent),
+  radial-gradient(circle 1.5px at 95% 66%,#fff,transparent),radial-gradient(circle 1.2px at 46% 92%,#fff,transparent);
+  animation:twinkle 6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.85}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+.container{max-width:720px;margin:0 auto;padding:44px 18px 72px}
+h1{text-align:center;margin:0 0 10px;font-size:clamp(20px,5.5vw,34px);line-height:1.35;font-weight:900;letter-spacing:.1em;color:var(--gold-pale);
+  text-shadow:0 0 14px rgba(255,216,120,.45)}
+h1::before,h1::after{content:"✦";display:inline-block;margin:0 .45em;font-size:.55em;vertical-align:middle;color:var(--gold-lt);opacity:.85}
+.lead{text-align:center;color:var(--muted);margin:0 0 8px;font-size:15px}
+.card{position:relative;background:linear-gradient(180deg,rgba(28,43,99,.78),rgba(13,22,64,.82));border:1px solid rgba(232,207,134,.38);border-radius:16px;
+  padding:24px 22px;margin:18px 0;box-shadow:inset 0 0 0 1px rgba(255,235,170,.08),0 10px 26px rgba(0,0,0,.35)}
+.question{font-size:18px;font-weight:700;margin-bottom:16px;color:var(--gold-lt);line-height:1.6}
+.option{display:flex;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:15px 16px;margin:10px 0;cursor:pointer;
+  background:rgba(255,255,255,.04);color:var(--text);line-height:1.6;transition:background .2s,border-color .2s,box-shadow .2s}
+.option:hover{background:rgba(255,255,255,.09);border-color:rgba(232,207,134,.55)}
+.option:has(input:checked){border-color:var(--gold-lt);background:rgba(232,207,134,.12);box-shadow:0 0 0 1px var(--gold-lt),0 0 16px rgba(232,207,134,.25)}
+.option input{margin:0 12px 0 0;flex:none;width:18px;height:18px;accent-color:var(--gold)}
+.option input:focus-visible{outline:2px solid #fff3c4;outline-offset:2px}
+button{width:100%;min-height:54px;border:2px solid rgba(255,255,255,.9);border-radius:999px;padding:14px;cursor:pointer;
+  font:900 17px/1.3 "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;letter-spacing:.12em;color:#fff;
+  background:linear-gradient(90deg,#ff4f9a 0%,#a463ff 50%,#3a8bff 100%);text-shadow:0 1px 2px rgba(40,10,60,.45);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 10px 22px rgba(0,0,0,.45),0 0 18px rgba(164,99,255,.5);transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid #fff3c4;outline-offset:3px}
+#result{display:none;text-align:left;border-color:var(--gold-lt);box-shadow:inset 0 0 0 1px rgba(255,235,170,.12),0 10px 26px rgba(0,0,0,.4),0 0 28px rgba(232,207,134,.18)}
+/* 結果のタイプごとの色は、カード上辺の光とタイプ名の輝きに使う */
+#result::before{content:"";position:absolute;left:18px;right:18px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--tc),transparent)}
+.type{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:56px;line-height:1.1;letter-spacing:.08em;text-align:center;margin:8px 0 10px;
+  color:var(--gold-pale);text-shadow:0 0 18px var(--tc),0 0 4px rgba(255,216,120,.6)}
+#result h2{font-size:24px;font-weight:900;letter-spacing:.1em;color:#fff;margin:0 0 14px}
+#result p{margin:0 0 12px}
+.badge{text-align:center;color:var(--muted);font-size:14px;letter-spacing:.2em}
+.section{font-weight:700;margin-top:22px;margin-bottom:6px;color:var(--gold-lt);display:flex;align-items:center;gap:10px}
+.section::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(232,207,134,.6),transparent)}
+.small{font-size:13px;color:var(--muted);opacity:.85;margin-top:18px!important}
 </style>
 </head>
 <body>
@@ -82,7 +127,7 @@ document.getElementById("quiz").addEventListener("submit", e=>{
  const type=vals.map(v=>v.value).join("");
  const r=results[type];
  document.getElementById("quiz").style.display="none";
- document.getElementById("result").style.backgroundColor = typeColors[type];
+ document.getElementById("result").style.setProperty("--tc", typeColors[type]);
  const box=document.getElementById("result");
  box.style.display="block";
  box.innerHTML=`<div class="badge">あなたの診断結果</div><div class="type">${type}</div><h2 style="text-align:center">${r[0]}</h2><p>${r[1]}</p><div class="section">相性のいい出会い</div><p>${r[2]}</p><p class="small">※この診断はイベント向けのオリジナル簡易診断です。</p>`;
