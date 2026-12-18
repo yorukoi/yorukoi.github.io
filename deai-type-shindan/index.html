@@ -60,12 +60,19 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:3px}
 .section{font-weight:700;margin-top:22px;margin-bottom:6px;color:var(--gold-lt);display:flex;align-items:center;gap:10px}
 .section::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(232,207,134,.6),transparent)}
 .small{font-size:13px;color:var(--muted);opacity:.85;margin-top:18px!important}
+/* 結果画面：各軸の比率バー */
+.axes{margin:18px 0 6px}
+.axis{display:grid;grid-template-columns:4.6em 1fr 4.6em;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+.axis .l{text-align:right}.axis .r{text-align:left}
+.axis .win{color:var(--gold-pale);font-weight:700}.axis .lose{color:var(--muted);opacity:.7}
+.bar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar span{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-lt))}
 </style>
 </head>
 <body>
 <div class="container">
 <h1>あなたの出会いタイプ診断</h1>
-<p class="lead">4つの質問に答えるだけ！あなたの16タイプを診断します。</p>
+<p class="lead">16の質問に答えるだけ！あなたの16タイプを診断します。</p>
 <form id="quiz">
 <div class="card">
 <div class="question">第1問｜休日のリフレッシュ方法は？</div>
@@ -86,6 +93,66 @@ button:focus-visible{outline:3px solid #fff3c4;outline-offset:3px}
 <div class="question">第4問｜デートや旅行の計画は？</div>
 <label class="option"><input type="radio" name="q4" value="J">行く店やスケジュールを事前に決めておきたい</label>
 <label class="option"><input type="radio" name="q4" value="P">集合場所だけ決めてあとは当日のノリで決めたい</label>
+</div>
+<div class="card">
+<div class="question">第5問｜初対面が多い場やイベントでの立ち回りは？</div>
+<label class="option"><input type="radio" name="q5" value="E">自分から話しかけたり輪を広げたりして場をあたためたい</label>
+<label class="option"><input type="radio" name="q5" value="I">話しかけられたら自然に応じつつ、まずは空気や様子を見たい</label>
+</div>
+<div class="card">
+<div class="question">第6問｜人と長時間過ごしたあとの状態は？</div>
+<label class="option"><input type="radio" name="q6" value="E">刺激をもらってテンションが上がり、まだ動けそうになる</label>
+<label class="option"><input type="radio" name="q6" value="I">楽しかったけれどエネルギーを使い切り、静かな時間が欲しくなる</label>
+</div>
+<div class="card">
+<div class="question">第7問｜仲良くなりたい相手との距離の縮め方は？</div>
+<label class="option"><input type="radio" name="q7" value="E">グループや複数人でワイワイ盛り上がる中で自然と話したい</label>
+<label class="option"><input type="radio" name="q7" value="I">1対1や少人数で落ち着いて深く話すほうが本音が出やすい</label>
+</div>
+<div class="card">
+<div class="question">第8問｜相手のどんなところに「面白そう・魅力的」と感じる？</div>
+<label class="option"><input type="radio" name="q8" value="S">グルメ・趣味・行動力など、リアルな経験やこだわり</label>
+<label class="option"><input type="radio" name="q8" value="N">価値観・人生観・独特の視点など、その人だけの世界観</label>
+</div>
+<div class="card">
+<div class="question">第9問｜気になる相手と行くなら、どんな場所や企画に惹かれる？</div>
+<label class="option"><input type="radio" name="q9" value="S">話題のスポットや定番の体験など、ハズレが少なく楽しめる場所</label>
+<label class="option"><input type="radio" name="q9" value="N">コンセプトが変わっている場所や、少し意外性のある企画</label>
+</div>
+<div class="card">
+<div class="question">第10問｜話していて「噛み合うな」と感じる瞬間は？</div>
+<label class="option"><input type="radio" name="q10" value="S">お互いの近況や好きなモノ・コトの具体的な話で盛り上がるとき</label>
+<label class="option"><input type="radio" name="q10" value="N">「それわかる！」と感覚や理想・未来のイメージが一致するとき</label>
+</div>
+<div class="card">
+<div class="question">第11問｜相手とのやり取りで、つい重視してしまうのは？</div>
+<label class="option"><input type="radio" name="q11" value="F">相手の表情やトーンなど、気持ちや雰囲気の変化</label>
+<label class="option"><input type="radio" name="q11" value="T">言葉の意味や話の筋道など、事実や考え方のわかりやすさ</label>
+</div>
+<div class="card">
+<div class="question">第12問｜意見や好みが少し違ったとき、どうなりやすい？</div>
+<label class="option"><input type="radio" name="q12" value="F">相手の気持ちを尊重して合わせたり、角が立たないように調整したりする</label>
+<label class="option"><input type="radio" name="q12" value="T">お互いの理由や違いを整理して、納得できる形を探りたい</label>
+</div>
+<div class="card">
+<div class="question">第13問｜「この人とは相性がいいかも」と思う決め手は？</div>
+<label class="option"><input type="radio" name="q13" value="F">一緒にいて心が温かくなる・安心感や優しさを感じるとき</label>
+<label class="option"><input type="radio" name="q13" value="T">話していて知的刺激がある・考え方がスッキリ合うとき</label>
+</div>
+<div class="card">
+<div class="question">第14問｜連絡のペースや約束の決め方は？</div>
+<label class="option"><input type="radio" name="q14" value="J">日程や流れを早めに決めて、スッキリ確定させておきたい</label>
+<label class="option"><input type="radio" name="q14" value="P">その日の気分や空き時間に合わせて、ゆるく決めたい</label>
+</div>
+<div class="card">
+<div class="question">第15問｜予定外のハプニングや変更が起きたときは？</div>
+<label class="option"><input type="radio" name="q15" value="J">代替案をすぐ考えて、全体の流れを崩さないようにしたい</label>
+<label class="option"><input type="radio" name="q15" value="P">「これもネタになるかも」と流れに乗って楽しめそう</label>
+</div>
+<div class="card">
+<div class="question">第16問｜イベントや集まりに参加するときのスタンスは？</div>
+<label class="option"><input type="radio" name="q16" value="J">目的やタイムスケジュールがはっきりしていると参加しやすい</label>
+<label class="option"><input type="radio" name="q16" value="P">まずは行ってみて、その場の流れや出会いを楽しみたい</label>
 </div>
 <div class="card"><button type="submit">診断結果を見る</button></div>
 </form>
@@ -120,17 +187,41 @@ const results = {
 "INFP": ["夢見る探究者","理想や世界観を大切にし、心が動く出会いを求めるタイプ。","夢や好きなことを語り合える相手"]
 };
 
+// 4軸 × 4問。2:2で同点のときは、その軸の第1〜4問の答えで決める
+const AXES=[["E","I","外向","内向"],["S","N","現実","直感"],["T","F","思考","感情"],["J","P","計画","柔軟"]];
+const Q_COUNT=16;
+
 document.getElementById("quiz").addEventListener("submit", e=>{
  e.preventDefault();
- const vals=["q1","q2","q3","q4"].map(q=>document.querySelector(`input[name="${q}"]:checked`));
- if(vals.some(v=>!v)){alert("4問すべて回答してください。");return;}
- const type=vals.map(v=>v.value).join("");
+ const vals=[];
+ for(let i=1;i<=Q_COUNT;i++){
+  const v=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!v){
+   alert(`第${i}問が未回答です。16問すべて回答してください。`);
+   document.querySelector(`input[name="q${i}"]`).closest(".card").scrollIntoView({behavior:"smooth",block:"center"});
+   return;
+  }
+  vals.push(v.value);
+ }
+ const count={};vals.forEach(v=>count[v]=(count[v]||0)+1);
+ const first=vals.slice(0,4);
+ const letters=AXES.map(([a,b])=>{
+  const ca=count[a]||0,cb=count[b]||0;
+  if(ca!==cb) return ca>cb?a:b;
+  return first.find(v=>v===a||v===b);
+ });
+ const type=letters.join("");
  const r=results[type];
+ const axesHtml=AXES.map(([a,b,na,nb],i)=>{
+  const pa=Math.round((count[a]||0)/4*100),pb=100-pa,w=letters[i];
+  const bar=w===a?`<span style="left:0;width:${pa}%"></span>`:`<span style="right:0;width:${pb}%"></span>`;
+  return `<div class="axis"><div class="l ${w===a?"win":"lose"}">${a} ${pa}%<br><small>${na}</small></div><div class="bar">${bar}</div><div class="r ${w===b?"win":"lose"}">${pb}% ${b}<br><small>${nb}</small></div></div>`;
+ }).join("");
  document.getElementById("quiz").style.display="none";
  document.getElementById("result").style.setProperty("--tc", typeColors[type]);
  const box=document.getElementById("result");
  box.style.display="block";
- box.innerHTML=`<div class="badge">あなたの診断結果</div><div class="type">${type}</div><h2 style="text-align:center">${r[0]}</h2><p>${r[1]}</p><div class="section">相性のいい出会い</div><p>${r[2]}</p><p class="small">※この診断はイベント向けのオリジナル簡易診断です。</p>`;
+ box.innerHTML=`<div class="badge">あなたの診断結果</div><div class="type">${type}</div><h2 style="text-align:center">${r[0]}</h2><p>${r[1]}</p><div class="section">相性のいい出会い</div><p>${r[2]}</p><div class="section">あなたの傾向</div><div class="axes">${axesHtml}</div><p class="small">※この診断はイベント向けのオリジナル簡易診断です。</p>`;
  window.scrollTo({top:0,behavior:"smooth"});
 });
 </script>
