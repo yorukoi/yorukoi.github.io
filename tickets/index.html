@@ -84,7 +84,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:grayscale(.
 <div class="container">
 <p class="eyebrow">Ticket</p>
 <h1>参加する日程を選ぶ</h1>
-<p class="lead">ご希望の日程を選ぶと、その回のチケット購入ページ（Peatix）に進みます。</p>
+<p class="lead" id="lead">ご希望の日程を選ぶと、その回のチケット購入ページ（Peatix）に進みます。</p>
 
 <form id="pick">
 <div class="card">
@@ -115,6 +115,10 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:grayscale(.
 </div>
 
 <script>
+// 受付停止スイッチ。true の間は日程を出さず、購入ボタンも押せない（2026-12-28 LP の受付停止に合わせて停止）。
+// 再開するときは false に戻すだけ。
+const SALES_STOPPED = true;
+
 // 日程の一覧。新しい回は1行足すだけ。url が空の回は「販売準備中」で選べない。
 // end を過ぎた回は自動で表示しない。
 const EVENTS = [
@@ -131,8 +135,13 @@ const go = document.getElementById("go");
 const picked = document.getElementById("picked");
 const now = new Date();
 
-const upcoming = EVENTS.filter(e => new Date(e.end) > now);
-if (!upcoming.length) {
+const upcoming = SALES_STOPPED ? [] : EVENTS.filter(e => new Date(e.end) > now);
+if (SALES_STOPPED) {
+  document.getElementById("lead").textContent = "現在、チケットの受付を停止しています。";
+  box.innerHTML = '<p class="hint">日程は決まり次第、公式LINEでお知らせいたします。</p>';
+  picked.textContent = "";
+  go.textContent = "チケット受付停止中";
+} else if (!upcoming.length) {
   box.innerHTML = '<p class="hint">現在販売中の日程はありません。次回の開催は公式LINEでお知らせします。</p>';
 }
 upcoming.forEach((e, i) => {
