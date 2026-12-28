@@ -234,7 +234,7 @@
   .slide-btn.next { right: -12px; }
   .ticket-list {
     cursor: grab;
-    display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+    display: flex; gap: 22px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
     padding: 8px 4px 24px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
     scrollbar-width: thin; scrollbar-color: #c8962f transparent;
   }
@@ -739,7 +739,7 @@
   }
   .dock a { pointer-events: auto; transition: transform .2s, box-shadow .2s, filter .2s; }
   .dock a:hover { transform: translateY(-2px); }
-  .dock a {
+  .dock a, .dock button {
     flex: 1 1 0; min-width: 0; min-height: 50px; display: flex; align-items: center; justify-content: center; text-align: center;
     padding: 0 10px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 900; letter-spacing: .1em; line-height: 1.3;
     font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
@@ -757,8 +757,13 @@
     text-shadow: 0 1px 2px rgba(40,10,60,.45);
   }
   .dock a:hover { filter: brightness(1.08); }
+  /* Sales closed: Coming Soon cards and switched-off ticket buttons */
+  .soon-art { font-family: "Cormorant Garamond", "Times New Roman", serif; font-style: italic; font-weight: 600; font-size: 34px; letter-spacing: .06em; color: #f5d98a; background: linear-gradient(180deg, #1a2866 0%, #0c0c18 100%); }
+  .ticket-btn.closed, .ticket-btn.closed:hover { width: 100%; background: #23233a; color: #b9b6cc; border-color: #6b6a80; box-shadow: none; cursor: not-allowed; }
+  .ticket-btn.closed::after { content: none; }
+  .dock .dock-ticket.closed { background: #34344c; color: #d5d2e4; border-color: #77768f; box-shadow: 0 10px 22px rgba(0,0,0,.55); cursor: not-allowed; pointer-events: auto; }
   footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-  @media (max-width: 480px) { .dock a { font-size: 13px; letter-spacing: .04em; } }
+  @media (max-width: 480px) { .dock a, .dock button { font-size: 13px; letter-spacing: .04em; } }
 </style>
 
 <style>.snd-btn .snd-on,.snd-btn .snd-off{display:inline-flex;align-items:center;gap:inherit}.snd-btn [hidden]{display:none}</style>
@@ -785,68 +790,58 @@
     <button type="button" class="slide-btn next" aria-label="次の日程へ" data-act="slideNext"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7.5 4 L13.5 10 L7.5 16"></path></svg></button>
     <div class="ticket-list" id="ticket-list">
       <div class="ticket" style="--c:#c9a24a">
-        <div class="ticket-frame" style="border:1px solid #c9a24a;"><img src="assets/omotesando-20270114.jpg" alt="夜恋 きっかけと出逢う 表参道 最大100名 2027/1/14 THU" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+        <div class="ticket-frame" style="border:1px solid #c9a24a;"><div class="ticket-art soon-art">Coming Soon</div></div>
         <div class="ticket-info">
-          <div class="ticket-date">2027 <span class="d">01.14</span></div>
-          <div class="ticket-city" style="font-size:28px;line-height:1.3;">表参道</div>
-          <div class="ticket-when">木曜日 19:00〜21:45</div>
-          <div class="ticket-title" style="min-height:0;">会場：シャルール表参道</div>
-          <div class="ticket-title" style="min-height:0;margin-top:2px;">規模：100名</div>
-          <div class="ticket-tags"><span class="tag">表参道</span><span class="tag hot">販売中</span></div>
-          <a class="ticket-btn" href="https://peatix.com/event/5327255">チケット購入</a>
+          <div class="ticket-city" style="font-size:28px;line-height:1.3;margin-top:0;">Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;">日程：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin-top:2px;">会場：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin:2px 0 14px;">規模：Coming Soon</div>
+          <button type="button" class="ticket-btn closed" disabled="">受付停止中</button>
         </div>
       </div>
       <div class="ticket" style="--c:#f0d68a">
-        <div class="ticket-frame" style="border:1px solid #c9a24a;"><img src="assets/shibuya-20270123.jpg" alt="夜恋 きっかけと出逢う 渋谷 最大300名 2027/1/23 SAT" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+        <div class="ticket-frame" style="border:1px solid #c9a24a;"><div class="ticket-art soon-art">Coming Soon</div></div>
         <div class="ticket-info">
-          <div class="ticket-date">2027 <span class="d">01.23</span></div>
-          <div class="ticket-city" style="font-size:28px;line-height:1.3;">渋谷</div>
-          <div class="ticket-when">土曜日 19:30〜21:45（受付19:00〜）</div>
-          <div class="ticket-title" style="min-height:0;">会場：グレイドパーク渋谷</div>
-          <div class="ticket-title" style="min-height:0;margin-top:2px;">規模：300名</div>
-          <div class="ticket-tags"><span class="tag">渋谷</span><span class="tag hot">販売中</span></div>
-          <a class="ticket-btn" href="https://peatix.com/event/5330340">チケット購入</a>
+          <div class="ticket-city" style="font-size:28px;line-height:1.3;margin-top:0;">Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;">日程：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin-top:2px;">会場：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin:2px 0 14px;">規模：Coming Soon</div>
+          <button type="button" class="ticket-btn closed" disabled="">受付停止中</button>
         </div>
       </div>
       <div class="ticket" style="--c:#b8923f">
-        <div class="ticket-frame" style="border:1px solid #c9a24a;"><img src="assets/shinagawa-20270127.jpg" alt="夜恋 きっかけと出逢う 品川 最大100名 2027/1/27 WED" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+        <div class="ticket-frame" style="border:1px solid #c9a24a;"><div class="ticket-art soon-art">Coming Soon</div></div>
         <div class="ticket-info">
-          <div class="ticket-date">2027 <span class="d">01.27</span></div>
-          <div class="ticket-city" style="font-size:28px;line-height:1.3;">品川</div>
-          <div class="ticket-when">水曜日 19:30〜21:45（受付19:00〜）</div>
-          <div class="ticket-title" style="min-height:0;">会場：グレイドパーク品川</div>
-          <div class="ticket-title" style="min-height:0;margin-top:2px;">規模：100名</div>
-          <div class="ticket-tags"><span class="tag">品川</span><span class="tag hot">販売中</span></div>
-          <a class="ticket-btn" href="https://peatix.com/event/5330498">チケット購入</a>
+          <div class="ticket-city" style="font-size:28px;line-height:1.3;margin-top:0;">Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;">日程：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin-top:2px;">会場：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin:2px 0 14px;">規模：Coming Soon</div>
+          <button type="button" class="ticket-btn closed" disabled="">受付停止中</button>
         </div>
       </div>
       <div class="ticket" style="--c:#e8cf86">
-        <div class="ticket-frame" style="border:1px solid #c9a24a;"><img src="assets/shinjuku-20270206.jpg" alt="夜恋 きっかけと出逢う 新宿 最大300名 2027/2/6 SAT" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+        <div class="ticket-frame" style="border:1px solid #c9a24a;"><div class="ticket-art soon-art">Coming Soon</div></div>
         <div class="ticket-info">
-          <div class="ticket-date">2027 <span class="d">02.06</span></div>
-          <div class="ticket-city" style="font-size:28px;line-height:1.3;">新宿</div>
-          <div class="ticket-when">土曜日 19:30〜21:45（受付19:00〜）</div>
-          <div class="ticket-title" style="min-height:0;">会場：グレイドパーク新宿駅前</div>
-          <div class="ticket-title" style="min-height:0;margin-top:2px;">規模：300名</div>
-          <div class="ticket-tags"><span class="tag">新宿</span><span class="tag hot">販売中</span></div>
-          <a class="ticket-btn" href="https://peatix.com/event/5330550">チケット購入</a>
+          <div class="ticket-city" style="font-size:28px;line-height:1.3;margin-top:0;">Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;">日程：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin-top:2px;">会場：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin:2px 0 14px;">規模：Coming Soon</div>
+          <button type="button" class="ticket-btn closed" disabled="">受付停止中</button>
         </div>
       </div>
       <div class="ticket" style="--c:#c9a24a">
-        <div class="ticket-frame" style="border:1px solid #c9a24a;"><img src="assets/omotesando-20270210.jpg" alt="夜恋 きっかけと出逢う 表参道 最大100名 2027/2/10 WED" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+        <div class="ticket-frame" style="border:1px solid #c9a24a;"><div class="ticket-art soon-art">Coming Soon</div></div>
         <div class="ticket-info">
-          <div class="ticket-date">2027 <span class="d">02.10</span></div>
-          <div class="ticket-city" style="font-size:28px;line-height:1.3;">表参道</div>
-          <div class="ticket-when">水曜日 19:00〜21:45</div>
-          <div class="ticket-title" style="min-height:0;">会場：シャルール表参道</div>
-          <div class="ticket-title" style="min-height:0;margin-top:2px;">規模：100名</div>
-          <div class="ticket-tags"><span class="tag">表参道</span><span class="tag hot">販売中</span></div>
-          <a class="ticket-btn" href="https://peatix.com/event/5335469">チケット購入</a>
+          <div class="ticket-city" style="font-size:28px;line-height:1.3;margin-top:0;">Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;">日程：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin-top:2px;">会場：Coming Soon</div>
+          <div class="ticket-title" style="min-height:0;margin:2px 0 14px;">規模：Coming Soon</div>
+          <button type="button" class="ticket-btn closed" disabled="">受付停止中</button>
         </div>
       </div>
     </div>
     </div>
-    <p class="note">← 横にスライドして日程を選べます →</p>
+    <p class="note">日程は決まり次第お知らせいたします</p>
   </div>
 </section>
 
@@ -902,9 +897,8 @@
           <h3 class="fw-title one-line"><span class="fw-num">Ⅳ</span><span>豪華MC／実力派お笑い芸人</span></h3>
           <p class="fw-lead">実力派お笑い芸人の豪華MC！</p>
           <p class="sp-fit2">プロの掛け合いで、放置や気まずさゼロの空間を演出！<br>笑って話しているうちに、自然と距離が縮まります！</p>
-          <p style="margin-top:8px;font-size:13px;color:#6d6275;">※1/14以降になります。</p>
         </div>
-        <img class="fw-img" src="assets/fe4534d113eea8fb1dee3350a4ca4357.jpg" alt="MCを務めるお笑い芸人2人" style="object-fit:contain;background:#ffffff;box-shadow:none;">
+        <div class="fw-img soon-art" style="display:flex;align-items:center;justify-content:center;">Coming Soon</div>
       </div>
       <div class="feature feature-wide">
         <div class="fw-body">
@@ -1062,7 +1056,7 @@
           </div>
           <div class="off">500円お得</div>
         </div>
-        <a class="ticket-btn plan-ticket" href="#events" data-act="goEvents">チケット購入</a>
+        <button type="button" class="ticket-btn plan-ticket closed" disabled="">受付停止中</button>
       </div>
       <div class="plan multi">
         <div class="name">3名or 4名1組で参加</div>
@@ -1152,7 +1146,7 @@
 <div id="nav-wrap" hidden>
   <button type="button" class="nav-scrim" aria-label="メニューを閉じる" data-act="closeMenu"></button>
   <nav class="nav-menu" aria-label="ページ内メニュー">
-    <a href="#events" data-act="goEvents">チケット購入</a>
+    <a href="#events" data-act="goEvents">開催日</a>
     <a href="#page2" data-act="closeMenu">夜恋</a>
     <a href="#page3" data-act="closeMenu">過去実績</a>
     <a href="#conditions" data-act="closeMenu">参加条件</a>
@@ -1161,7 +1155,7 @@
   </nav>
 </div>
 <div class="dock">
-  <a class="dock-ticket" href="#events" data-act="goEvents">チケット購入はこちら</a>
+  <button type="button" class="dock-ticket closed" disabled="">チケット受付停止中</button>
   <a class="dock-quiz" href="https://yorukoi.github.io/deai-type-shindan/?v=3">あなたの16タイプ診断</a>
 </div>
 
